@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 10 - Fetch API | Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background animated -->
+    <div class="bg-animation">
+        <div class="cloud cloud1">☁️</div>
+        <div class="cloud cloud2">☁️</div>
+        <div class="cloud cloud3">☁️</div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-icon">🌤️</div>
+            <h1>Weather<span>App</span></h1>
+            <p>Live weather data from Open-Meteo API</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-card">
+            <div class="search-title">
+                <span>🔍</span>
+                <h3>Pilih Kota Favoritmu</h3>
+            </div>
+            <div class="city-grid" id="cityGrid">
+                <!-- Kota akan di-generate oleh JS -->
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading-card hidden">
+            <div class="weather-loader">
+                <div class="sun"></div>
+                <div class="cloud-load"></div>
+            </div>
+            <p>Mengambil data cuaca...</p>
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="error-card hidden">
+            <div class="error-icon">⚠️</div>
+            <p id="errorMessage"></p>
+            <button onclick="closeError()" class="error-btn">Coba Lagi</button>
+        </div>
+
+        <!-- Weather Result -->
+        <div id="weatherResult" class="weather-card hidden">
+            <div class="weather-bg"></div>
+            <div class="weather-content">
+                <div class="weather-header">
+                    <div class="weather-city" id="cityName"></div>
+                    <div class="weather-temp" id="temperature"></div>
+                    <div class="weather-desc" id="description"></div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-info">
+                            <div class="detail-label">Kecepatan Angin</div>
+                            <div class="detail-value" id="windSpeed">-</div>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-icon">🧭</div>
+                        <div class="detail-info">
+                            <div class="detail-label">Arah Angin</div>
+                            <div class="detail-value" id="windDir">-</div>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-info">
+                            <div class="detail-label">Kelembaban</div>
+                            <div class="detail-value" id="humidity">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="weather-updated">
+                    <span>🕐</span>
+                    <span id="updatedTime">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-card">
+            <div class="empty-icon">🌍</div>
+            <h3>Pilih Kota untuk Melihat Cuaca</h3>
+            <p>Klik salah satu kota di atas untuk menampilkan informasi cuaca terkini</p>
+        </div>
+
+        <footer class="footer">
+            <p>Data cuaca real-time dari <strong>Open-Meteo API</strong> | GRATIS · No API Key</p>
+            <p>Tugas 10 - Pemrograman Web | Fetch API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
